@@ -7,7 +7,7 @@ import { RequestOptions } from '../../internal/request-options';
 
 export class Cost extends APIResource {
   /**
-   * Return a priced cost quote for the proposed Sandbox Cluster.
+   * Return a priced cost quote for the proposed Agent Cluster.
    *
    * @example
    * ```ts
@@ -32,7 +32,7 @@ export interface CostCreateParams {
   instance_type: string;
 
   /**
-   * Name of the Sandbox Cluster. Unique within its project.
+   * Name of the Agent Cluster. Unique within its project.
    */
   name: string;
 
@@ -42,7 +42,7 @@ export interface CostCreateParams {
   node_count: number;
 
   /**
-   * ID of the project to create the Sandbox Cluster in.
+   * ID of the project to create the Agent Cluster in.
    */
   project_id: string;
 
@@ -52,7 +52,7 @@ export interface CostCreateParams {
   region: Shared.RegionName;
 
   /**
-   * Tags to attach to the Sandbox Cluster.
+   * Tags to attach to the Agent Cluster.
    */
   tags?: Array<string>;
 }

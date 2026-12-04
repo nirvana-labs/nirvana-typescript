@@ -14,7 +14,7 @@ export class SandboxClusters extends APIResource {
   cost: CostAPI.Cost = new CostAPI.Cost(this._client);
 
   /**
-   * Create a Sandbox Cluster to run sandboxes on. The infrastructure it runs on is
+   * Create an Agent Cluster to run sandboxes on. The infrastructure it runs on is
    * provisioned in a project the platform manages.
    *
    * @example
@@ -33,7 +33,7 @@ export class SandboxClusters extends APIResource {
   }
 
   /**
-   * Get a Sandbox Cluster
+   * Get an Agent Cluster
    *
    * @example
    * ```ts
@@ -47,7 +47,7 @@ export class SandboxClusters extends APIResource {
   }
 
   /**
-   * Update a Sandbox Cluster's name and tags
+   * Update an Agent Cluster's name and tags
    *
    * @example
    * ```ts
@@ -65,7 +65,7 @@ export class SandboxClusters extends APIResource {
   }
 
   /**
-   * Delete a Sandbox Cluster, with its sandboxes and the infrastructure they run on.
+   * Delete an Agent Cluster, with its sandboxes and the infrastructure they run on.
    *
    * @example
    * ```ts
@@ -79,7 +79,7 @@ export class SandboxClusters extends APIResource {
   }
 
   /**
-   * List the Sandbox Clusters in a project
+   * List the Agent Clusters in a project
    *
    * @example
    * ```ts
@@ -102,22 +102,22 @@ export class SandboxClusters extends APIResource {
 export type SandboxClustersCursor = Cursor<SandboxCluster>;
 
 /**
- * A cluster sandboxes run on, in one region.
+ * An Agent Cluster: a cluster sandboxes run on, in one region.
  */
 export interface SandboxCluster {
   /**
-   * Unique identifier for the Sandbox Cluster.
+   * Unique identifier for the Agent Cluster.
    */
   id: string;
 
   /**
-   * When the Sandbox Cluster was created.
+   * When the Agent Cluster was created.
    */
   created_at: string;
 
   /**
    * Hostname sandboxes' endpoints are served on over HTTPS, to allow in outbound
-   * firewalls. Null until assigned; a recreated Sandbox Cluster gets a new one.
+   * firewalls. Null until assigned; a recreated Agent Cluster gets a new one.
    */
   gateway_hostname: string | null;
 
@@ -127,7 +127,7 @@ export interface SandboxCluster {
   instance_type: string;
 
   /**
-   * Name of the Sandbox Cluster.
+   * Name of the Agent Cluster.
    */
   name: string;
 
@@ -137,7 +137,7 @@ export interface SandboxCluster {
   node_count: number;
 
   /**
-   * ID of the project the Sandbox Cluster is in.
+   * ID of the project the Agent Cluster is in.
    */
   project_id: string;
 
@@ -152,12 +152,12 @@ export interface SandboxCluster {
   status: Shared.ResourceStatus;
 
   /**
-   * Tags attached to the Sandbox Cluster.
+   * Tags attached to the Agent Cluster.
    */
   tags: Array<string>;
 
   /**
-   * When the Sandbox Cluster was last updated.
+   * When the Agent Cluster was last updated.
    */
   updated_at: string;
 }
@@ -178,7 +178,7 @@ export interface SandboxClusterCreateParams {
   instance_type: string;
 
   /**
-   * Name of the Sandbox Cluster. Unique within its project.
+   * Name of the Agent Cluster. Unique within its project.
    */
   name: string;
 
@@ -188,7 +188,7 @@ export interface SandboxClusterCreateParams {
   node_count: number;
 
   /**
-   * ID of the project to create the Sandbox Cluster in.
+   * ID of the project to create the Agent Cluster in.
    */
   project_id: string;
 
@@ -198,19 +198,19 @@ export interface SandboxClusterCreateParams {
   region: Shared.RegionName;
 
   /**
-   * Tags to attach to the Sandbox Cluster.
+   * Tags to attach to the Agent Cluster.
    */
   tags?: Array<string>;
 }
 
 export interface SandboxClusterUpdateParams {
   /**
-   * Name of the Sandbox Cluster. Unique within its project.
+   * Name of the Agent Cluster. Unique within its project.
    */
   name?: string;
 
   /**
-   * Tags to attach to the Sandbox Cluster.
+   * Tags to attach to the Agent Cluster.
    */
   tags?: Array<string>;
 }
@@ -222,7 +222,7 @@ export interface SandboxClusterListParams extends CursorParams {
   project_id: string;
 
   /**
-   * Filter by a case-insensitive substring of the Sandbox Cluster name
+   * Filter by a case-insensitive substring of the Agent Cluster name
    */
   name?: string;
 
@@ -238,7 +238,7 @@ export interface SandboxClusterListParams extends CursorParams {
   sort?: string;
 
   /**
-   * Filter by tags. Repeat the parameter to require several tags; a Sandbox Cluster
+   * Filter by tags. Repeat the parameter to require several tags; an Agent Cluster
    * must carry all of them.
    */
   tags?: Array<string>;

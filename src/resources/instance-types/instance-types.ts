@@ -49,6 +49,13 @@ export type InstanceTypesCursor = Cursor<InstanceType>;
  * Instance type.
  */
 export interface InstanceType {
+  /**
+   * Whether the region has room right now for a VM or NKS node of this Instance
+   * Type. Capacity changes as resources are created and deleted, so this is a hint:
+   * a create can still be refused for lack of resources.
+   */
+  available: boolean;
+
   chipset: string;
 
   /**

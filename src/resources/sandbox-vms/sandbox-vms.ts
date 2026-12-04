@@ -14,8 +14,8 @@ export class SandboxVMs extends APIResource {
   cost: CostAPI.Cost = new CostAPI.Cost(this._client);
 
   /**
-   * Create a Sandbox VM to run sandboxes on. A Sandbox VM can be paused and resumed,
-   * and is billed for compute only while it is running.
+   * Create an Agent Sandbox to run sandboxes on. An Agent Sandbox can be paused and
+   * resumed, and is billed for compute only while it is running.
    *
    * @example
    * ```ts
@@ -31,7 +31,7 @@ export class SandboxVMs extends APIResource {
   }
 
   /**
-   * Get a Sandbox VM
+   * Get an Agent Sandbox
    *
    * @example
    * ```ts
@@ -45,7 +45,7 @@ export class SandboxVMs extends APIResource {
   }
 
   /**
-   * Update a Sandbox VM's name and tags
+   * Update an Agent Sandbox's name and tags
    *
    * @example
    * ```ts
@@ -59,8 +59,8 @@ export class SandboxVMs extends APIResource {
   }
 
   /**
-   * Delete a Sandbox VM, with its sandboxes and its disk. A Sandbox VM can be
-   * deleted when it is ready or failed, whether it is running, paused or powered
+   * Delete an Agent Sandbox, with its sandboxes and its disk. An Agent Sandbox can
+   * be deleted when it is ready or failed, whether it is running, paused or powered
    * off.
    *
    * @example
@@ -75,7 +75,7 @@ export class SandboxVMs extends APIResource {
   }
 
   /**
-   * List the Sandbox VMs in a project
+   * List the Agent Sandboxes in a project
    *
    * @example
    * ```ts
@@ -92,10 +92,11 @@ export class SandboxVMs extends APIResource {
   }
 
   /**
-   * Pause a Sandbox VM. Its sandboxes stop, keeping their files and installed
+   * Pause an Agent Sandbox. Its sandboxes stop, keeping their files and installed
    * packages but not their running processes or memory, and compute billing stops.
-   * After an hour paused the Sandbox VM is powered off. A pause sent while another
-   * change runs waits for it, and pausing a paused Sandbox VM changes nothing.
+   * After an hour paused the Agent Sandbox is powered off. A pause sent while
+   * another change runs waits for it, and pausing a paused Agent Sandbox changes
+   * nothing.
    *
    * @example
    * ```ts
@@ -109,10 +110,12 @@ export class SandboxVMs extends APIResource {
   }
 
   /**
-   * Resume a paused or powered-off Sandbox VM, restarting its sandboxes. A resume
-   * sent while another change runs waits for it, and resuming a running Sandbox VM
-   * changes nothing. Resuming can fail if the organization's sandbox quota was used
-   * up while the Sandbox VM was paused. A billing block returns 402.
+   * Resume a paused or powered-off Agent Sandbox, restarting its sandboxes. A resume
+   * sent while another change runs waits for it, and resuming a running Agent
+   * Sandbox changes nothing. Pausing doesn't free quota and resuming doesn't use
+   * any: a paused Agent Sandbox still counts toward the sandbox quota's vms, and
+   * Agent Sandboxes don't count toward its vcpu or memory_gb. A billing block
+   * returns 402.
    *
    * @example
    * ```ts
@@ -126,9 +129,9 @@ export class SandboxVMs extends APIResource {
   }
 
   /**
-   * Restart a Sandbox VM's VM. Its sandboxes keep their files and installed packages
-   * but not their running processes or memory. A restart sent while another change
-   * runs waits for it. A billing block returns 402.
+   * Restart an Agent Sandbox's VM. Its sandboxes keep their files and installed
+   * packages but not their running processes or memory. A restart sent while another
+   * change runs waits for it. A billing block returns 402.
    *
    * @example
    * ```ts
@@ -145,62 +148,63 @@ export class SandboxVMs extends APIResource {
 export type SandboxVMsCursor = Cursor<SandboxVM>;
 
 /**
- * A VM sandboxes run on, in one region. It can be paused and resumed.
+ * An Agent Sandbox: a VM sandboxes run on, in one region. It can be paused and
+ * resumed.
  */
 export interface SandboxVM {
   /**
-   * Unique identifier for the Sandbox VM.
+   * Unique identifier for the Agent Sandbox.
    */
   id: string;
 
   /**
-   * When the Sandbox VM was created.
+   * When the Agent Sandbox was created.
    */
   created_at: string;
 
   /**
-   * Hostname the Sandbox VM's sandbox API is served on over HTTPS. It stays the same
-   * for the life of the Sandbox VM. Null until assigned.
+   * Hostname the Agent Sandbox's sandbox API is served on over HTTPS. It stays the
+   * same for the life of the Agent Sandbox. Null until assigned.
    */
   endpoint_hostname: string | null;
 
   /**
-   * Version of the image the Sandbox VM runs. Null until it is running.
+   * Version of the image the Agent Sandbox runs. Null until it is running.
    */
   image_version: string | null;
 
   /**
-   * Instance type of the Sandbox VM.
+   * Instance type of the Agent Sandbox.
    */
   instance_type: string;
 
   /**
-   * Name of the Sandbox VM.
+   * Name of the Agent Sandbox.
    */
   name: string;
 
   /**
-   * Version of OpenSandbox the Sandbox VM runs. Null until it is running.
+   * Version of OpenSandbox the Agent Sandbox runs. Null until it is running.
    */
   opensandbox_version: string | null;
 
   /**
-   * When the Sandbox VM was paused. Null while it is running.
+   * When the Agent Sandbox was paused. Null while it is running.
    */
   paused_at: string | null;
 
   /**
-   * Whether the Sandbox VM's sandboxes can run.
+   * Whether the Agent Sandbox's sandboxes can run.
    */
   power_state: 'running' | 'paused' | 'powered_off';
 
   /**
-   * When the paused Sandbox VM is, or was, powered off. Null while it is running.
+   * When the paused Agent Sandbox is, or was, powered off. Null while it is running.
    */
   powers_off_at: string | null;
 
   /**
-   * ID of the project the Sandbox VM is in.
+   * ID of the project the Agent Sandbox is in.
    */
   project_id: string;
 
@@ -215,17 +219,17 @@ export interface SandboxVM {
   status: Shared.ResourceStatus;
 
   /**
-   * Tags attached to the Sandbox VM.
+   * Tags attached to the Agent Sandbox.
    */
   tags: Array<string>;
 
   /**
-   * When the Sandbox VM was last updated.
+   * When the Agent Sandbox was last updated.
    */
   updated_at: string;
 
   /**
-   * ID of the VPC the Sandbox VM is in. Null until it is placed in one.
+   * ID of the VPC the Agent Sandbox is in. Null until it is placed in one.
    */
   vpc_id: string | null;
 }
@@ -241,12 +245,12 @@ export interface SandboxVMList {
 
 export interface SandboxVMCreateParams {
   /**
-   * Name of the Sandbox VM. Unique within its project.
+   * Name of the Agent Sandbox. Unique within its project.
    */
   name: string;
 
   /**
-   * ID of the project to create the Sandbox VM in.
+   * ID of the project to create the Agent Sandbox in.
    */
   project_id: string;
 
@@ -256,32 +260,32 @@ export interface SandboxVMCreateParams {
   region: Shared.RegionName;
 
   /**
-   * Instance type of the Sandbox VM. Defaults to n1-highcpu-2 (2 vCPU, 4 GiB), the
-   * only size available.
+   * Instance type of the Agent Sandbox. Defaults to n1-highcpu-2 (2 vCPU, 4 GiB),
+   * the only size available.
    */
   instance_type?: string;
 
   /**
-   * Tags to attach to the Sandbox VM.
+   * Tags to attach to the Agent Sandbox.
    */
   tags?: Array<string>;
 
   /**
-   * ID of the VPC to place the Sandbox VM in. It must be a ready VPC in the Sandbox
-   * VM's project and region. Omit it to use the project's oldest ready VPC in the
-   * region, or a new VPC when there is none.
+   * ID of the VPC to place the Agent Sandbox in. It must be a ready VPC in the Agent
+   * Sandbox's project and region. Omit it to use the project's oldest ready VPC in
+   * the region, or a new VPC when there is none.
    */
   vpc_id?: string;
 }
 
 export interface SandboxVMUpdateParams {
   /**
-   * Name of the Sandbox VM. Unique within its project.
+   * Name of the Agent Sandbox. Unique within its project.
    */
   name?: string;
 
   /**
-   * Tags to attach to the Sandbox VM.
+   * Tags to attach to the Agent Sandbox.
    */
   tags?: Array<string>;
 }
@@ -293,7 +297,7 @@ export interface SandboxVMListParams extends CursorParams {
   project_id: string;
 
   /**
-   * Filter by a case-insensitive substring of the Sandbox VM name
+   * Filter by a case-insensitive substring of the Agent Sandbox name
    */
   name?: string;
 
@@ -309,8 +313,8 @@ export interface SandboxVMListParams extends CursorParams {
   sort?: string;
 
   /**
-   * Filter by tags. Repeat the parameter to require several tags; a Sandbox VM must
-   * carry all of them.
+   * Filter by tags. Repeat the parameter to require several tags; an Agent Sandbox
+   * must carry all of them.
    */
   tags?: Array<string>;
 }

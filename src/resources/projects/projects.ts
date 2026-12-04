@@ -179,17 +179,17 @@ export interface ProjectCloudResources {
   nks_node_pools: number;
 
   /**
-   * Number of sandbox clusters in the project.
+   * Number of Agent Clusters in the project.
    */
   sandbox_clusters: number;
 
   /**
-   * Number of worker nodes across the project's sandbox clusters.
+   * Number of worker nodes across the project's Agent Clusters.
    */
   sandbox_nodes: number;
 
   /**
-   * Number of sandbox VMs in the project.
+   * Number of Agent Sandboxes in the project.
    */
   sandbox_vms: number;
 
