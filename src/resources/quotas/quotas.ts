@@ -67,9 +67,10 @@ export interface Quota {
   region: Shared.RegionName;
 
   /**
-   * Sandbox quota. vms counts the organization's Sandbox VMs in the region in every
-   * power state; vcpu and memory_gb count the nodes of its sandbox clusters and its
-   * running Sandbox VMs.
+   * Sandbox quota. clusters counts the organization's Agent Clusters in the region,
+   * and vcpu and memory_gb count their nodes; Agent Sandboxes don't count toward
+   * them. vms counts the organization's Agent Sandboxes in the region in every power
+   * state.
    */
   sandboxes: Quota.Sandboxes;
 
@@ -85,9 +86,10 @@ export interface Quota {
 
 export namespace Quota {
   /**
-   * Sandbox quota. vms counts the organization's Sandbox VMs in the region in every
-   * power state; vcpu and memory_gb count the nodes of its sandbox clusters and its
-   * running Sandbox VMs.
+   * Sandbox quota. clusters counts the organization's Agent Clusters in the region,
+   * and vcpu and memory_gb count their nodes; Agent Sandboxes don't count toward
+   * them. vms counts the organization's Agent Sandboxes in the region in every power
+   * state.
    */
   export interface Sandboxes {
     /**

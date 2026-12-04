@@ -16,7 +16,8 @@ export class AuditLogs extends APIResource {
   }
 
   /**
-   * List Audit Log entries for an organization
+   * List Audit Log entries for an organization. The total count is exact up to
+   * 10,000; a total of 10,001 means more than 10,000 entries match.
    */
   list(
     query: AuditLogListParams | null | undefined = {},

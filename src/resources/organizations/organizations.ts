@@ -247,7 +247,7 @@ export interface OrganizationServices {
   jit_provisioning: boolean;
 
   /**
-   * Whether the organization can create sandbox VMs.
+   * Whether the organization can create Agent Sandboxes.
    */
   sandbox_vms: boolean;
 
