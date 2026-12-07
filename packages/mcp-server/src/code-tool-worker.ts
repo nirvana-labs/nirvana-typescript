@@ -145,6 +145,7 @@ const fuse = new Fuse(
     'client.organizations.billing.rechargePolicy.update',
     'client.quotas.get',
     'client.quotas.list',
+    'client.quotas.requests.create',
     'client.usage.get',
     'client.usage.list',
     'client.auditLogs.get',

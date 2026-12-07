@@ -45,6 +45,12 @@ export interface Operation {
   details: OperationDetails | null;
 
   /**
+   * Why the Operation failed. Null unless its status is failed, and for some
+   * Operations that failed without a recorded reason.
+   */
+  error: Operation.Error | null;
+
+  /**
    * Kind of Operation.
    */
   kind: OperationKind;
@@ -73,6 +79,27 @@ export interface Operation {
    * When the Operation was updated.
    */
   updated_at: string;
+}
+
+export namespace Operation {
+  /**
+   * Why the Operation failed. Null unless its status is failed, and for some
+   * Operations that failed without a recorded reason.
+   */
+  export interface Error {
+    /**
+     * Human-readable description of the error, including when the Operation may have
+     * left the resource in an error state.
+     */
+    message: string;
+
+    /**
+     * Type of the error: the type a request failing with the same error returns, such
+     * as QUOTA_EXCEEDED_ERROR, or UNEXPECTED_ERROR when the Operation failed for a
+     * reason other than the request itself.
+     */
+    type: string;
+  }
 }
 
 /**
