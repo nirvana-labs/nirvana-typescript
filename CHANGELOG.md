@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.5.0](https://github.com/nirvana-labs/nirvana-typescript/compare/v3.4.1...v3.5.0) (2026-12-07)
+
+
+### Features
+
+* **stlc:** map quotas.requests.create (POST /v1/quotas/requests) ([0c1fe2b](https://github.com/nirvana-labs/nirvana-typescript/commit/0c1fe2be9e546bd73a030f5cfaee38cbf73ad984))
+
+
+### Chores
+
+* **nirvana-api:** update OpenAPI spec ([0c1fe2b](https://github.com/nirvana-labs/nirvana-typescript/commit/0c1fe2be9e546bd73a030f5cfaee38cbf73ad984))
+
 ## [3.4.1](https://github.com/nirvana-labs/nirvana-typescript/compare/v3.4.0...v3.4.1) (2026-12-04)
 
 
