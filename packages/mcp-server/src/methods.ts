@@ -233,6 +233,12 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/v1/quotas',
   },
   {
+    clientCallName: 'client.quotas.requests.create',
+    fullyQualifiedName: 'quotas.requests.create',
+    httpMethod: 'post',
+    httpPath: '/v1/quotas/requests',
+  },
+  {
     clientCallName: 'client.usage.get',
     fullyQualifiedName: 'usage.get',
     httpMethod: 'get',

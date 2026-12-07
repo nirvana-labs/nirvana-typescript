@@ -3,12 +3,16 @@
 import { APIResource } from '../../core/resource';
 import * as QuotasAPI from './quotas';
 import * as Shared from '../shared';
+import * as RequestsAPI from './requests';
+import { QuotaRequest, QuotaRequestLimit, RequestCreateParams, Requests } from './requests';
 import { APIPromise } from '../../core/api-promise';
 import { Cursor, type CursorParams, PagePromise } from '../../core/pagination';
 import { RequestOptions } from '../../internal/request-options';
 import { path } from '../../internal/utils/path';
 
 export class Quotas extends APIResource {
+  requests: RequestsAPI.Requests = new RequestsAPI.Requests(this._client);
+
   /**
    * Get quota usage and limits for the current organization in a single region
    *
@@ -221,6 +225,8 @@ export interface QuotaListParams extends CursorParams {
   sort?: string;
 }
 
+Quotas.Requests = Requests;
+
 export declare namespace Quotas {
   export {
     type Quota as Quota,
@@ -232,5 +238,12 @@ export declare namespace Quotas {
     type QuotaStorage as QuotaStorage,
     type QuotasCursor as QuotasCursor,
     type QuotaListParams as QuotaListParams,
+  };
+
+  export {
+    Requests as Requests,
+    type QuotaRequest as QuotaRequest,
+    type QuotaRequestLimit as QuotaRequestLimit,
+    type RequestCreateParams as RequestCreateParams,
   };
 }
