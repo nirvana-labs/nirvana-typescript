@@ -47,11 +47,11 @@ export class SandboxClusters extends APIResource {
   }
 
   /**
-   * Update an Agent Cluster's name and tags
+   * Update an Agent Cluster's name and tags, or grow it to more nodes
    *
    * @example
    * ```ts
-   * const sandboxCluster = await client.sandboxClusters.update(
+   * const operation = await client.sandboxClusters.update(
    *   'sandbox_cluster_id',
    * );
    * ```
@@ -60,7 +60,7 @@ export class SandboxClusters extends APIResource {
     sandboxClusterID: string,
     body: SandboxClusterUpdateParams,
     options?: RequestOptions,
-  ): APIPromise<SandboxCluster> {
+  ): APIPromise<OperationsAPI.Operation> {
     return this._client.patch(path`/v1/sandbox_clusters/${sandboxClusterID}`, { body, ...options });
   }
 
@@ -132,7 +132,8 @@ export interface SandboxCluster {
   name: string;
 
   /**
-   * Number of nodes the sandboxes run on.
+   * Number of nodes the sandboxes run on. While the Agent Cluster grows, the count
+   * it is growing from.
    */
   node_count: number;
 
@@ -208,6 +209,12 @@ export interface SandboxClusterUpdateParams {
    * Name of the Agent Cluster. Unique within its project.
    */
   name?: string;
+
+  /**
+   * Number of nodes the sandboxes run on. Can only grow. Sandboxes keep running
+   * while the nodes are added.
+   */
+  node_count?: number;
 
   /**
    * Tags to attach to the Agent Cluster.
