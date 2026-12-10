@@ -21,7 +21,11 @@ Types:
 
 - <code><a href="./src/resources/quotas/requests.ts">QuotaRequest</a></code>
 - <code><a href="./src/resources/quotas/requests.ts">QuotaRequestLimit</a></code>
+- <code><a href="./src/resources/quotas/requests.ts">QuotaRequestList</a></code>
 
 Methods:
 
 - <code title="post /v1/quotas/requests">client.quotas.requests.<a href="./src/resources/quotas/requests.ts">create</a>({ ...params }) -> QuotaRequest</code>
+- <code title="get /v1/quotas/requests/{request_id}">client.quotas.requests.<a href="./src/resources/quotas/requests.ts">get</a>(requestID) -> QuotaRequest</code>
+- <code title="get /v1/quotas/requests">client.quotas.requests.<a href="./src/resources/quotas/requests.ts">list</a>({ ...params }) -> QuotaRequestsCursor</code>
+- <code title="post /v1/quotas/requests/{request_id}/cancel">client.quotas.requests.<a href="./src/resources/quotas/requests.ts">cancel</a>(requestID) -> QuotaRequest</code>

@@ -62,6 +62,8 @@ client.parents.children.retrieve('c_456', { parent_id: 'p_123' });
 - `client.organizations.memberships.invitations.resend()`
 - `client.organizations.memberships.invitations.delete()`
 - `client.instanceTypes.get()`
+- `client.compute.volumes.snapshots.get()`
+- `client.compute.volumes.snapshots.delete()`
 - `client.networking.firewallRules.get()`
 - `client.networking.firewallRules.update()`
 - `client.networking.firewallRules.delete()`
@@ -123,6 +125,7 @@ client.example.list(undefined, { headers: { ... } });
 - `client.organizations.billing.history()`
 - `client.organizations.billing.statements()`
 - `client.quotas.list()`
+- `client.quotas.requests.list()`
 - `client.usage.list()`
 - `client.auditLogs.list()`
 - `client.projects.list()`

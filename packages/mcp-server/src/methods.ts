@@ -239,6 +239,24 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/v1/quotas/requests',
   },
   {
+    clientCallName: 'client.quotas.requests.get',
+    fullyQualifiedName: 'quotas.requests.get',
+    httpMethod: 'get',
+    httpPath: '/v1/quotas/requests/{request_id}',
+  },
+  {
+    clientCallName: 'client.quotas.requests.list',
+    fullyQualifiedName: 'quotas.requests.list',
+    httpMethod: 'get',
+    httpPath: '/v1/quotas/requests',
+  },
+  {
+    clientCallName: 'client.quotas.requests.cancel',
+    fullyQualifiedName: 'quotas.requests.cancel',
+    httpMethod: 'post',
+    httpPath: '/v1/quotas/requests/{request_id}/cancel',
+  },
+  {
     clientCallName: 'client.usage.get',
     fullyQualifiedName: 'usage.get',
     httpMethod: 'get',
@@ -465,6 +483,30 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'compute.volumes.cost.update',
     httpMethod: 'patch',
     httpPath: '/v1/compute/volumes/{volume_id}/cost',
+  },
+  {
+    clientCallName: 'client.compute.volumes.snapshots.create',
+    fullyQualifiedName: 'compute.volumes.snapshots.create',
+    httpMethod: 'post',
+    httpPath: '/v1/compute/volumes/{volume_id}/snapshots',
+  },
+  {
+    clientCallName: 'client.compute.volumes.snapshots.get',
+    fullyQualifiedName: 'compute.volumes.snapshots.get',
+    httpMethod: 'get',
+    httpPath: '/v1/compute/volumes/{volume_id}/snapshots/{snapshot_id}',
+  },
+  {
+    clientCallName: 'client.compute.volumes.snapshots.delete',
+    fullyQualifiedName: 'compute.volumes.snapshots.delete',
+    httpMethod: 'delete',
+    httpPath: '/v1/compute/volumes/{volume_id}/snapshots/{snapshot_id}',
+  },
+  {
+    clientCallName: 'client.compute.volumes.snapshots.list',
+    fullyQualifiedName: 'compute.volumes.snapshots.list',
+    httpMethod: 'get',
+    httpPath: '/v1/compute/volumes/{volume_id}/snapshots',
   },
   {
     clientCallName: 'client.networking.vpcs.create',

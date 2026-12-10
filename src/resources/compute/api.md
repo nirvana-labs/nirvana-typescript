@@ -101,3 +101,18 @@ Methods:
 
 - <code title="post /v1/compute/volumes/cost">client.compute.volumes.cost.<a href="./src/resources/compute/volumes/cost.ts">create</a>({ ...params }) -> CostQuote</code>
 - <code title="patch /v1/compute/volumes/{volume_id}/cost">client.compute.volumes.cost.<a href="./src/resources/compute/volumes/cost.ts">update</a>(volumeID, { ...params }) -> CostQuoteUpdate</code>
+
+### Snapshots
+
+Types:
+
+- <code><a href="./src/resources/compute/volumes/snapshots.ts">VolumeSnapshot</a></code>
+- <code><a href="./src/resources/compute/volumes/snapshots.ts">VolumeSnapshotList</a></code>
+- <code><a href="./src/resources/compute/volumes/snapshots.ts">VolumeSnapshotStatus</a></code>
+
+Methods:
+
+- <code title="post /v1/compute/volumes/{volume_id}/snapshots">client.compute.volumes.snapshots.<a href="./src/resources/compute/volumes/snapshots.ts">create</a>(volumeID, { ...params }) -> Operation</code>
+- <code title="get /v1/compute/volumes/{volume_id}/snapshots/{snapshot_id}">client.compute.volumes.snapshots.<a href="./src/resources/compute/volumes/snapshots.ts">get</a>(snapshotID, { ...params }) -> VolumeSnapshot</code>
+- <code title="delete /v1/compute/volumes/{volume_id}/snapshots/{snapshot_id}">client.compute.volumes.snapshots.<a href="./src/resources/compute/volumes/snapshots.ts">delete</a>(snapshotID, { ...params }) -> Operation</code>
+- <code title="get /v1/compute/volumes/{volume_id}/snapshots">client.compute.volumes.snapshots.<a href="./src/resources/compute/volumes/snapshots.ts">list</a>(volumeID) -> VolumeSnapshotList</code>

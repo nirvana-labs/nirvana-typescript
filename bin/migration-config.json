@@ -206,6 +206,72 @@
       ]
     },
     {
+      "base": "compute.volumes.snapshots",
+      "name": "get",
+      "params": [
+        {
+          "type": "param",
+          "key": "snapshot_id",
+          "location": "path"
+        },
+        {
+          "type": "params",
+          "maybeOverload": false
+        },
+        {
+          "type": "options"
+        }
+      ],
+      "oldParams": [
+        {
+          "type": "param",
+          "key": "volume_id",
+          "location": "path"
+        },
+        {
+          "type": "param",
+          "key": "snapshot_id",
+          "location": "path"
+        },
+        {
+          "type": "options"
+        }
+      ]
+    },
+    {
+      "base": "compute.volumes.snapshots",
+      "name": "delete",
+      "params": [
+        {
+          "type": "param",
+          "key": "snapshot_id",
+          "location": "path"
+        },
+        {
+          "type": "params",
+          "maybeOverload": false
+        },
+        {
+          "type": "options"
+        }
+      ],
+      "oldParams": [
+        {
+          "type": "param",
+          "key": "volume_id",
+          "location": "path"
+        },
+        {
+          "type": "param",
+          "key": "snapshot_id",
+          "location": "path"
+        },
+        {
+          "type": "options"
+        }
+      ]
+    },
+    {
       "base": "networking.firewallRules",
       "name": "get",
       "params": [

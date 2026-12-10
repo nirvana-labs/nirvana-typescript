@@ -37,7 +37,6 @@ const operation = await client.compute.vms.create({
   boot_volume: { size: 100, type: 'abs' },
   instance_type: 'n1-standard-2',
   name: 'my-vm',
-  os_image_name: 'ubuntu-noble-2025-10-01',
   project_id: '123e4567-e89b-12d3-a456-426614174000',
   public_ip_enabled: true,
   region: 'us-sva-2',
@@ -45,6 +44,7 @@ const operation = await client.compute.vms.create({
     public_key: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDBIASkmwNiLcdlW6927Zjt1Hf7Kw/PpEZ4Zm+wU9wn2',
   },
   subnet_id: '123e4567-e89b-12d3-a456-426614174000',
+  os_image_name: 'ubuntu-noble-2025-10-01',
 });
 
 console.log(operation.id);
@@ -66,7 +66,6 @@ const params: NirvanaLabs.Compute.VMCreateParams = {
   boot_volume: { size: 100, type: 'abs' },
   instance_type: 'n1-standard-2',
   name: 'my-vm',
-  os_image_name: 'ubuntu-noble-2025-10-01',
   project_id: '123e4567-e89b-12d3-a456-426614174000',
   public_ip_enabled: true,
   region: 'us-sva-2',
@@ -74,6 +73,7 @@ const params: NirvanaLabs.Compute.VMCreateParams = {
     public_key: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDBIASkmwNiLcdlW6927Zjt1Hf7Kw/PpEZ4Zm+wU9wn2',
   },
   subnet_id: '123e4567-e89b-12d3-a456-426614174000',
+  os_image_name: 'ubuntu-noble-2025-10-01',
 };
 const operation: NirvanaLabs.Operation = await client.compute.vms.create(params);
 ```
@@ -93,7 +93,6 @@ const operation = await client.compute.vms
     boot_volume: { size: 100, type: 'abs' },
     instance_type: 'n1-standard-2',
     name: 'my-vm',
-    os_image_name: 'ubuntu-noble-2025-10-01',
     project_id: '123e4567-e89b-12d3-a456-426614174000',
     public_ip_enabled: true,
     region: 'us-sva-2',
@@ -102,6 +101,7 @@ const operation = await client.compute.vms
         'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDBIASkmwNiLcdlW6927Zjt1Hf7Kw/PpEZ4Zm+wU9wn2',
     },
     subnet_id: '123e4567-e89b-12d3-a456-426614174000',
+    os_image_name: 'ubuntu-noble-2025-10-01',
   })
   .catch(async (err) => {
     if (err instanceof NirvanaLabs.APIError) {
@@ -147,12 +147,12 @@ await client.compute.vms.create({
   boot_volume: { size: 100, type: 'abs' },
   instance_type: 'n1-standard-2',
   name: 'my-vm',
-  os_image_name: 'ubuntu-noble-2025-10-01',
   project_id: '123e4567-e89b-12d3-a456-426614174000',
   public_ip_enabled: true,
   region: 'us-sva-2',
   ssh_key: { public_key: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDBIASkmwNiLcdlW6927Zjt1Hf7Kw/PpEZ4Zm+wU9wn2' },
   subnet_id: '123e4567-e89b-12d3-a456-426614174000',
+  os_image_name: 'ubuntu-noble-2025-10-01',
 }, {
   maxRetries: 5,
 });
@@ -174,12 +174,12 @@ await client.compute.vms.create({
   boot_volume: { size: 100, type: 'abs' },
   instance_type: 'n1-standard-2',
   name: 'my-vm',
-  os_image_name: 'ubuntu-noble-2025-10-01',
   project_id: '123e4567-e89b-12d3-a456-426614174000',
   public_ip_enabled: true,
   region: 'us-sva-2',
   ssh_key: { public_key: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDBIASkmwNiLcdlW6927Zjt1Hf7Kw/PpEZ4Zm+wU9wn2' },
   subnet_id: '123e4567-e89b-12d3-a456-426614174000',
+  os_image_name: 'ubuntu-noble-2025-10-01',
 }, {
   timeout: 5 * 1000,
 });
@@ -245,7 +245,6 @@ const response = await client.compute.vms
     boot_volume: { size: 100, type: 'abs' },
     instance_type: 'n1-standard-2',
     name: 'my-vm',
-    os_image_name: 'ubuntu-noble-2025-10-01',
     project_id: '123e4567-e89b-12d3-a456-426614174000',
     public_ip_enabled: true,
     region: 'us-sva-2',
@@ -254,6 +253,7 @@ const response = await client.compute.vms
         'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDBIASkmwNiLcdlW6927Zjt1Hf7Kw/PpEZ4Zm+wU9wn2',
     },
     subnet_id: '123e4567-e89b-12d3-a456-426614174000',
+    os_image_name: 'ubuntu-noble-2025-10-01',
   })
   .asResponse();
 console.log(response.headers.get('X-My-Header'));
@@ -264,7 +264,6 @@ const { data: operation, response: raw } = await client.compute.vms
     boot_volume: { size: 100, type: 'abs' },
     instance_type: 'n1-standard-2',
     name: 'my-vm',
-    os_image_name: 'ubuntu-noble-2025-10-01',
     project_id: '123e4567-e89b-12d3-a456-426614174000',
     public_ip_enabled: true,
     region: 'us-sva-2',
@@ -273,6 +272,7 @@ const { data: operation, response: raw } = await client.compute.vms
         'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDBIASkmwNiLcdlW6927Zjt1Hf7Kw/PpEZ4Zm+wU9wn2',
     },
     subnet_id: '123e4567-e89b-12d3-a456-426614174000',
+    os_image_name: 'ubuntu-noble-2025-10-01',
   })
   .withResponse();
 console.log(raw.headers.get('X-My-Header'));

@@ -124,7 +124,8 @@ export type UsageResourceType =
   | 'object_storage_user'
   | 'sandbox_cluster'
   | 'sandbox_vm'
-  | 'sandbox';
+  | 'sandbox'
+  | 'volume_snapshot';
 
 export interface UsageListParams extends CursorParams {
   /**

@@ -19,7 +19,6 @@ export class Availability extends APIResource {
    *   boot_volume: { size: 100, type: 'abs' },
    *   instance_type: 'n1-standard-8',
    *   name: 'my-vm',
-   *   os_image_name: 'ubuntu-noble-2026-05-18',
    *   project_id: '123e4567-e89b-12d3-a456-426614174000',
    *   public_ip_enabled: true,
    *   region: 'us-sva-2',
@@ -73,11 +72,6 @@ export interface AvailabilityCreateParams {
   name: string;
 
   /**
-   * Name of the OS Image to use for the VM.
-   */
-  os_image_name: string;
-
-  /**
    * Project ID to create the VM in.
    */
   project_id: string;
@@ -108,6 +102,12 @@ export interface AvailabilityCreateParams {
   data_volumes?: Array<AvailabilityCreateParams.DataVolume>;
 
   /**
+   * Name of the OS Image to use for the VM. Required unless
+   * boot_volume.source_snapshot_id is set.
+   */
+  os_image_name?: string;
+
+  /**
    * Tags to attach to the VM.
    */
   tags?: Array<string>;
@@ -127,6 +127,13 @@ export namespace AvailabilityCreateParams {
      * Type of the Volume.
      */
     type: VolumesAPI.VolumeType;
+
+    /**
+     * ID of a ready snapshot in the VM's region to restore the boot volume from,
+     * instead of the OS image. Omit os_image_name when it is set. The size must be at
+     * least the snapshot's size.
+     */
+    source_snapshot_id?: string;
 
     /**
      * Tags to attach to the Volume.
