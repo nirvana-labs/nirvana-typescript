@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.6.0](https://github.com/nirvana-labs/nirvana-typescript/compare/v3.5.1...v3.6.0) (2026-12-10)
+
+
+### Features
+
+* **stlc:** map compute.volumes.snapshots and quotas.requests list/get/cancel [CORE-5464] ([bd61944](https://github.com/nirvana-labs/nirvana-typescript/commit/bd61944493243703954763a06be69de7913b1f17))
+
+
+### Chores
+
+* **nirvana-api:** update OpenAPI spec ([bd61944](https://github.com/nirvana-labs/nirvana-typescript/commit/bd61944493243703954763a06be69de7913b1f17))
+* **nirvana-api:** update OpenAPI spec ([bd61944](https://github.com/nirvana-labs/nirvana-typescript/commit/bd61944493243703954763a06be69de7913b1f17))
+
 ## [3.5.1](https://github.com/nirvana-labs/nirvana-typescript/compare/v3.5.0...v3.5.1) (2026-12-09)
 
 
