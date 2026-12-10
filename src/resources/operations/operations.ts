@@ -117,6 +117,20 @@ export interface OperationDetails {
    * operation's kind+type.
    */
   changes: OperationChanges;
+
+  /**
+   * Map of parameter names to the values that shape how the operation carries out
+   * its changes. Keys depend on the parent operation's kind+type. Values are scalars
+   * (string, number, boolean) or string arrays.
+   */
+  parameters?: { [key: string]: string | number | boolean | Array<string> };
+
+  /**
+   * Map of result names to what the operation brought about, recorded as it runs.
+   * Keys depend on the parent operation's kind+type. Values are scalars (string,
+   * number, boolean) or string arrays.
+   */
+  results?: { [key: string]: string | number | boolean | Array<string> };
 }
 
 /**
@@ -147,7 +161,8 @@ export type OperationKind =
   | 'nks_node_pool'
   | 'sandbox_cluster'
   | 'sandbox_vm'
-  | 'bucket';
+  | 'bucket'
+  | 'volume_snapshot';
 
 export interface OperationList {
   items: Array<Operation>;

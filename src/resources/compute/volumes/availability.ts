@@ -77,6 +77,12 @@ export interface AvailabilityCreateParams {
   type: VolumesAPI.VolumeType;
 
   /**
+   * ID of a ready snapshot in the same region. Omit vm_id when restoring a snapshot.
+   * The requested size must be at least the snapshot's size.
+   */
+  source_snapshot_id?: string;
+
+  /**
    * Tags to attach to the Volume.
    */
   tags?: Array<string>;

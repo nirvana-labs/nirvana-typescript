@@ -7,6 +7,16 @@ import * as AvailabilityAPI from './availability';
 import { Availability, AvailabilityCreateParams, AvailabilityUpdateParams } from './availability';
 import * as CostAPI from './cost';
 import { Cost, CostCreateParams, CostUpdateParams } from './cost';
+import * as SnapshotsAPI from './snapshots';
+import {
+  SnapshotCreateParams,
+  SnapshotDeleteParams,
+  SnapshotGetParams,
+  Snapshots,
+  VolumeSnapshot,
+  VolumeSnapshotList,
+  VolumeSnapshotStatus,
+} from './snapshots';
 import { APIPromise } from '../../../core/api-promise';
 import { Cursor, type CursorParams, PagePromise } from '../../../core/pagination';
 import { RequestOptions } from '../../../internal/request-options';
@@ -15,6 +25,7 @@ import { path } from '../../../internal/utils/path';
 export class Volumes extends APIResource {
   availability: AvailabilityAPI.Availability = new AvailabilityAPI.Availability(this._client);
   cost: CostAPI.Cost = new CostAPI.Cost(this._client);
+  snapshots: SnapshotsAPI.Snapshots = new SnapshotsAPI.Snapshots(this._client);
 
   /**
    * Create a Volume. Only data volumes can be created.
@@ -67,7 +78,7 @@ export class Volumes extends APIResource {
   }
 
   /**
-   * Delete a Volume. Boot or data volumes can be deleted.
+   * Delete a boot or data volume. Its snapshots are deleted before the volume.
    *
    * @example
    * ```ts
@@ -249,6 +260,12 @@ export interface VolumeCreateParams {
   type: VolumeType;
 
   /**
+   * ID of a ready snapshot in the same region. Omit vm_id when restoring a snapshot.
+   * The requested size must be at least the snapshot's size.
+   */
+  source_snapshot_id?: string;
+
+  /**
    * Tags to attach to the Volume.
    */
   tags?: Array<string>;
@@ -340,6 +357,7 @@ export interface VolumeAttachParams {
 
 Volumes.Availability = Availability;
 Volumes.Cost = Cost;
+Volumes.Snapshots = Snapshots;
 
 export declare namespace Volumes {
   export {
@@ -364,5 +382,15 @@ export declare namespace Volumes {
     Cost as Cost,
     type CostCreateParams as CostCreateParams,
     type CostUpdateParams as CostUpdateParams,
+  };
+
+  export {
+    Snapshots as Snapshots,
+    type VolumeSnapshot as VolumeSnapshot,
+    type VolumeSnapshotList as VolumeSnapshotList,
+    type VolumeSnapshotStatus as VolumeSnapshotStatus,
+    type SnapshotCreateParams as SnapshotCreateParams,
+    type SnapshotGetParams as SnapshotGetParams,
+    type SnapshotDeleteParams as SnapshotDeleteParams,
   };
 }

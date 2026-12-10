@@ -4,7 +4,15 @@ import { APIResource } from '../../core/resource';
 import * as QuotasAPI from './quotas';
 import * as Shared from '../shared';
 import * as RequestsAPI from './requests';
-import { QuotaRequest, QuotaRequestLimit, RequestCreateParams, Requests } from './requests';
+import {
+  QuotaRequest,
+  QuotaRequestLimit,
+  QuotaRequestList,
+  QuotaRequestsCursor,
+  RequestCreateParams,
+  RequestListParams,
+  Requests,
+} from './requests';
 import { APIPromise } from '../../core/api-promise';
 import { Cursor, type CursorParams, PagePromise } from '../../core/pagination';
 import { RequestOptions } from '../../internal/request-options';
@@ -84,6 +92,8 @@ export interface Quota {
    * periodically, so it can trail recent writes by several minutes and can exceed
    * the limit. New buckets cannot be created once used reaches the limit; a limit of
    * 0 means object storage is not available to the organization in the region.
+   * volume_snapshots counts the organization's volume snapshots in the region, in
+   * every status.
    */
   storage: QuotaStorage;
 }
@@ -199,6 +209,8 @@ export interface QuotaNKS {
  * periodically, so it can trail recent writes by several minutes and can exceed
  * the limit. New buckets cannot be created once used reaches the limit; a limit of
  * 0 means object storage is not available to the organization in the region.
+ * volume_snapshots counts the organization's volume snapshots in the region, in
+ * every status.
  */
 export interface QuotaStorage {
   /**
@@ -210,6 +222,11 @@ export interface QuotaStorage {
    * Quota dimension detail.
    */
   object_storage: QuotaDimensionDetail;
+
+  /**
+   * Quota dimension detail.
+   */
+  volume_snapshots: QuotaDimensionDetail;
 }
 
 export interface QuotaListParams extends CursorParams {
@@ -244,6 +261,9 @@ export declare namespace Quotas {
     Requests as Requests,
     type QuotaRequest as QuotaRequest,
     type QuotaRequestLimit as QuotaRequestLimit,
+    type QuotaRequestList as QuotaRequestList,
+    type QuotaRequestsCursor as QuotaRequestsCursor,
     type RequestCreateParams as RequestCreateParams,
+    type RequestListParams as RequestListParams,
   };
 }

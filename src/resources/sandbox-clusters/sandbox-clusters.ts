@@ -47,7 +47,7 @@ export class SandboxClusters extends APIResource {
   }
 
   /**
-   * Update an Agent Cluster's name and tags, or grow it to more nodes
+   * Update an Agent Cluster's name and tags, or change its number of nodes
    *
    * @example
    * ```ts
@@ -206,13 +206,22 @@ export interface SandboxClusterCreateParams {
 
 export interface SandboxClusterUpdateParams {
   /**
+   * Seconds the sandboxes on the nodes a lower node_count removes keep running
+   * before they are deleted. 0 deletes them at once. Only with node_count; ignored
+   * unless it lowers the node count. Defaults to 1800.
+   */
+  drain_timeout?: number;
+
+  /**
    * Name of the Agent Cluster. Unique within its project.
    */
   name?: string;
 
   /**
-   * Number of nodes the sandboxes run on. Can only grow. Sandboxes keep running
-   * while the nodes are added.
+   * Number of nodes the sandboxes run on. Sandboxes keep running while nodes are
+   * added. Lowering it removes the nodes running the fewest sandboxes: no new
+   * sandbox starts on them, and the sandboxes on them that still run after
+   * drain_timeout are deleted, including those that don't expire.
    */
   node_count?: number;
 
