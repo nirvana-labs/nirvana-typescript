@@ -7,7 +7,8 @@ import { path } from '../../../internal/utils/path';
 
 export class KubeconfigResource extends APIResource {
   /**
-   * Get the kubeconfig for an NKS cluster
+   * Get the kubeconfig for an NKS cluster. It grants full access to the cluster, so
+   * it requires edit permission on the cluster.
    *
    * @example
    * ```ts

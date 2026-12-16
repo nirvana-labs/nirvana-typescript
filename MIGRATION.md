@@ -131,6 +131,7 @@ client.example.list(undefined, { headers: { ... } });
 - `client.projects.list()`
 - `client.regions.list()`
 - `client.instanceTypes.list()`
+- `client.compute.vms.delete()`
 - `client.compute.vms.volumes.list()`
 - `client.compute.vms.osImages.list()`
 - `client.compute.vms.metrics.list()`

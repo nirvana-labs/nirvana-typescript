@@ -9,6 +9,7 @@ import {
   SSHKeyRequest,
   VM,
   VMCreateParams,
+  VMDeleteParams,
   VMList,
   VMListParams,
   VMUpdateParams,
@@ -49,6 +50,7 @@ export declare namespace Compute {
     type VMsCursor as VMsCursor,
     type VMCreateParams as VMCreateParams,
     type VMUpdateParams as VMUpdateParams,
+    type VMDeleteParams as VMDeleteParams,
     type VMListParams as VMListParams,
   };
 
