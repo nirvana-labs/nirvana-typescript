@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.6.1](https://github.com/nirvana-labs/nirvana-typescript/compare/v3.6.0...v3.6.1) (2026-12-16)
+
+
+### Chores
+
+* **nirvana-api:** update OpenAPI spec ([5a67073](https://github.com/nirvana-labs/nirvana-typescript/commit/5a6707324bfa69947315708fdbb09a878d84fda9))
+
 ## [3.6.0](https://github.com/nirvana-labs/nirvana-typescript/compare/v3.5.1...v3.6.0) (2026-12-10)
 
 
