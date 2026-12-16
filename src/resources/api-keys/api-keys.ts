@@ -112,6 +112,11 @@ export interface APIKey {
   expires_at: string;
 
   /**
+   * First characters of the API Key, to tell it apart from others.
+   */
+  key_prefix: string;
+
+  /**
    * Whether this API key is system-managed.
    */
   managed: boolean;

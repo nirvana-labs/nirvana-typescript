@@ -11,6 +11,7 @@ export {
   type VMList,
   type VMCreateParams,
   type VMUpdateParams,
+  type VMDeleteParams,
   type VMListParams,
   type OSImagesCursor,
   type VMsCursor,

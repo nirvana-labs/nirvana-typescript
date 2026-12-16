@@ -81,15 +81,23 @@ export class VMs extends APIResource {
 
   /**
    * Delete a VM and its volumes. Their snapshots are deleted before the VM and its
-   * volumes.
+   * volumes. With keep_data_volumes, the data volumes are detached and kept, with
+   * their snapshots, as standalone volumes; the boot volume is still deleted.
+   * Deleting a VM left in error by a delete that kept its data volumes keeps them
+   * too.
    *
    * @example
    * ```ts
    * const operation = await client.compute.vms.delete('vm_id');
    * ```
    */
-  delete(vmID: string, options?: RequestOptions): APIPromise<OperationsAPI.Operation> {
-    return this._client.delete(path`/v1/compute/vms/${vmID}`, options);
+  delete(
+    vmID: string,
+    params: VMDeleteParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<OperationsAPI.Operation> {
+    const { keep_data_volumes } = params ?? {};
+    return this._client.delete(path`/v1/compute/vms/${vmID}`, { query: { keep_data_volumes }, ...options });
   }
 
   /**
@@ -419,6 +427,14 @@ export interface VMUpdateParams {
   tags?: Array<string>;
 }
 
+export interface VMDeleteParams {
+  /**
+   * Keep the VM's data volumes and their snapshots. They are detached from the VM
+   * and can be attached to another VM in the same project and region.
+   */
+  keep_data_volumes?: boolean;
+}
+
 export interface VMListParams extends CursorParams {
   /**
    * Project ID of resources to request
@@ -486,6 +502,7 @@ export declare namespace VMs {
     type VMsCursor as VMsCursor,
     type VMCreateParams as VMCreateParams,
     type VMUpdateParams as VMUpdateParams,
+    type VMDeleteParams as VMDeleteParams,
     type VMListParams as VMListParams,
   };
 

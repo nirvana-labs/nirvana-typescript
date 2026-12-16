@@ -95,8 +95,10 @@ export namespace Operation {
 
     /**
      * Type of the error: the type a request failing with the same error returns, such
-     * as QUOTA_EXCEEDED_ERROR, or UNEXPECTED_ERROR when the Operation failed for a
-     * reason other than the request itself.
+     * as QUOTA_EXCEEDED_ERROR; CAPACITY_UNAVAILABLE when the region didn't have the
+     * capacity for the Operation, which may succeed later or in another region; or
+     * UNEXPECTED_ERROR when the Operation failed for a reason other than the request
+     * itself.
      */
     type: string;
   }
