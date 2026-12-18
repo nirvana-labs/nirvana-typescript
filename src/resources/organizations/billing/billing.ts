@@ -79,7 +79,9 @@ export class Billing extends APIResource {
   /**
    * Charge the card on file and credit the prepaid balance. An Idempotency-Key
    * header is required. Reuse the same key when retrying, so a top-up that timed out
-   * isn't charged twice.
+   * isn't charged twice. A suspended organization whose resources are being deleted
+   * can't top up until they are gone: the request is refused with a 409 and nothing
+   * is charged.
    *
    * @example
    * ```ts
