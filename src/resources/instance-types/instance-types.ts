@@ -79,6 +79,13 @@ export interface InstanceType {
    */
   region: Shared.RegionName;
 
+  /**
+   * Whether the organization has to add funds before it can create a VM, NKS node,
+   * Agent Cluster node or Agent Sandbox of this Instance Type. Larger Instance Types
+   * need it while the organization is held to the credit limits.
+   */
+  requires_payment: boolean;
+
   series: string;
 
   /**

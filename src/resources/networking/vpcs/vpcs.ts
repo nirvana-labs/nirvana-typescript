@@ -64,7 +64,7 @@ export class VPCs extends APIResource {
   }
 
   /**
-   * Delete a VPC
+   * Delete a VPC and its firewall rules
    *
    * @example
    * ```ts

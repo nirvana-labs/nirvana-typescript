@@ -305,6 +305,15 @@ export namespace CostQuoteUpdate {
  */
 export interface OrganizationBillingSummary {
   /**
+   * Whether the organization is held to the credit limits, which apply while it
+   * still has free credit and has paid less than the amount that lifts them. While
+   * they apply, quotas show the lower vCPU and memory limits for VMs, NKS worker
+   * nodes and Agent Clusters, and Instance Types too large to create are marked
+   * requires_payment. Adding funds lifts them.
+   */
+  credit_limits_apply: boolean;
+
+  /**
    * Arbitrary-precision decimal serialized as a string (e.g. "58.40").
    */
   daily_cost: string;
